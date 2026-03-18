@@ -18,17 +18,36 @@ This project explores treating **quantum decoherence** as a **schedulable OS con
 
 Treating decoherence like a schedulable OS context switch improves fidelity on noisy hardware by 15-25% without requiring new physics — only better scheduling of when and where boundary crossings occur.
 
-## Theoretical Foundation
+## Theoretical Foundation: Informational Base Theory (IBT)
 
-This work builds on **Informational Base Theory (IBT)**, which models physical reality through OS abstraction layers:
+This work builds on **Informational Base Theory (IBT)**, which proposes that all experienced reality emerges from a timeless, static, one-dimensional informational substrate — the **Informational Base B**. By mapping IBT onto OS architecture, we obtain the **Quantum Abstraction Hierarchy (QAH)**:
 
-| Layer | OS Analogue | Physical Content |
-|-------|-------------|-----------------|
-| L0 | Bare hardware | Timeless 1D Informational Base |
-| L1 | Microcode/firmware | Quantum substrate (superpositions, entanglement) |
-| L2 | Kernel/userspace boundary | Decoherence / Measurement boundary |
-| L3 | Userspace processes | Classical rendered reality |
-| L4 | Applications | Conscious self-model |
+| Layer | OS Analogue | Physical Content | Accessibility |
+|-------|-------------|-----------------|---------------|
+| L0 | Bare hardware / RAM | Timeless 1D Informational Base B = (V, E, w) | Completely inaccessible |
+| L1 | Microcode / kernel | Quantum substrate (superpositions, entanglement) | Via boundary crossing only |
+| L2 | Kernel/userspace boundary | Decoherence boundary = rendering surface (proper time τ) | Hard, expensive, one-way |
+| L3 | Userspace processes | Classical rendered spacetime (Ryu-Takayanagi, AdS/CFT bulk) | What observers experience |
+| L4 | Applications | Conscious self-model: S_O(τ) ⊃ M_O ≅ Π_O | Subjective experience |
+
+### Proper Time as Local Rendering Speed (Refined IBT)
+
+Proper time τ is the **local rendering speed** (refresh rate) of the projection surface. Different observers or regions experience different rates at which the static Base B is sampled and projected into the classical layer:
+
+- **Gravitational time dilation** = slower rendering refresh rate deeper in gravitational potential (fewer rendering cycles per coordinate time): `dτ/dt = √(1 - 2GM/rc²)`
+- **Kinematic time dilation** = faster-moving observers have slower surface refresh rates: `dτ/dt = √(1 - v²/c²)`
+- **Speed of light c** = universal maximum causal update bandwidth of the rendering process
+
+This preserves B's immutability while making the experienced flow of time a purely local, variable property of the rendering architecture.
+
+### Key Physical Correspondences
+
+- **Wheeler-DeWitt** (`Ĥ|Ψ⟩ = 0`): The universal wavefunction is static — confirms L0 timelessness
+- **Page-Wootters mechanism** (2025 experimental confirmation): Time emerges relationally from entanglement in a timeless universe
+- **Ryu-Takayanagi formula**: Entanglement in B renders as geometry in spacetime — `S(A) = Area(γ_A) / 4G_N`
+- **Randall-Sundrum brane-world**: Rendering surface = brane worldvolume; Base = boundary CFT; spacetime = bulk geometry
+- **Decoherence**: Involuntary interrupt (unscheduled context switch) vs. **Measurement**: System call (scheduled boundary crossing)
+- **Topological qubits**: Kernel bypass — non-local encoding immune to local interrupts
 
 ## Quick Start
 
@@ -72,8 +91,9 @@ pytest tests/ -v
 quantum-os-abstraction/
 ├── src/
 │   ├── __init__.py
-│   ├── scheduler.py          # QuantumScheduler + DCN counter
-│   ├── noise_model.py        # Realistic noise model (Willow 2024 calibration)
+│   ├── theory.py              # IBT formal definitions, QAH layers, rendering surface model
+│   ├── scheduler.py           # QuantumScheduler + DCN counter
+│   ├── noise_model.py         # Realistic noise model (Willow 2024 calibration)
 │   ├── invariants.py          # Decoherence-free subspace encoding
 │   └── run_experiments.py     # CLI entry point for all benchmarks
 ├── benchmarks/
